@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, ArrowDown } from 'lucide-react';
+import { ArrowRight, ArrowDown, Download } from 'lucide-react';
 import portraitImg from '../assets/portrait.png';
 import { portfolioData } from '../data/portfolioData';
 import SocialLinks from './SocialLinks';
@@ -118,8 +118,13 @@ export default function Hero() {
               <span>Explore My Work</span>
               <ArrowRight size={17} aria-hidden="true" />
             </a>
-            <a href="#contact" className="btn btn-outline">
-              Contact Me
+            <a
+              href="./Poonam_Jaiswal_Resume.pdf"
+              download="Poonam_A_Jaiswal_Resume.pdf"
+              className="btn btn-outline"
+            >
+              <Download size={17} aria-hidden="true" />
+              <span>Download Resume</span>
             </a>
           </motion.div>
 
