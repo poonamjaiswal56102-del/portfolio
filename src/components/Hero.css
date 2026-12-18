@@ -59,6 +59,14 @@
   height: 100%;
 }
 
+.hero-bg-mobile {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
 .hero-grid {
   position: relative;
   z-index: 1;
@@ -264,9 +272,22 @@
 }
 
 @media (max-width: 768px) {
-  .hero-bg-arcs,
-  .hero-bg-dots {
+  .hero-bg-arcs {
     display: none;
+  }
+
+  .hero-bg-mobile {
+    display: block;
+  }
+
+  .hero-bg-dots {
+    display: block;
+    top: auto;
+    bottom: 24px;
+    right: 12px;
+    width: 160px;
+    height: 160px;
+    background-size: 16px 16px;
   }
 
   .hero-bg-glow-right {

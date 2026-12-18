@@ -93,6 +93,27 @@ export default function Hero() {
           <circle cx="1170" cy="180" r="210" stroke="rgba(231, 84, 128, 0.18)" strokeWidth="1.5" />
           <circle cx="1170" cy="180" r="270" stroke="rgba(231, 84, 128, 0.11)" strokeWidth="1.2" strokeDasharray="5 7" />
         </svg>
+        <svg
+          className="hero-bg-mobile"
+          viewBox="0 0 400 780"
+          fill="none"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <circle cx="340" cy="90" r="110" fill="rgba(252, 228, 236, 0.55)" />
+          <circle cx="340" cy="90" r="135" stroke="rgba(231, 84, 128, 0.16)" strokeWidth="1.2" strokeDasharray="4 6" />
+          <path
+            d="M-20 470 Q 200 390 420 480"
+            stroke="rgba(231, 84, 128, 0.2)"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M-20 500 Q 200 420 420 510"
+            stroke="rgba(231, 84, 128, 0.12)"
+            strokeWidth="1.2"
+            strokeDasharray="5 6"
+          />
+          <circle cx="200" cy="610" r="165" fill="rgba(252, 228, 236, 0.45)" />
+        </svg>
       </div>
 
       <div className="container hero-grid">
