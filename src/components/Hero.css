@@ -129,7 +129,7 @@
   transform: translateY(-3px) scale(1.12);
 }
 
-/* Portrait Stage — Next-Level Editorial Frame */
+/* Portrait Stage — Clean Blush Studio Frame */
 .hero-visual {
   display: flex;
   justify-content: center;
@@ -144,26 +144,6 @@
   justify-content: center;
 }
 
-.portrait-offset-frame {
-  position: absolute;
-  inset: 14px -14px -14px 14px;
-  border-radius: 200px 200px 32px 32px;
-  border: 2px solid var(--border-pink);
-  background: linear-gradient(145deg, rgba(252, 228, 236, 0.55), rgba(255, 255, 255, 0.2));
-  z-index: 0;
-}
-
-.portrait-dot-pattern {
-  position: absolute;
-  top: -16px;
-  right: -18px;
-  width: 96px;
-  height: 96px;
-  background-image: radial-gradient(rgba(231, 84, 128, 0.32) 2px, transparent 2px);
-  background-size: 14px 14px;
-  z-index: 0;
-}
-
 .portrait-frame {
   position: relative;
   z-index: 1;
@@ -172,7 +152,7 @@
   border-radius: 200px 200px 32px 32px;
   overflow: hidden;
   border: 5px solid var(--bg-primary);
-  box-shadow: 0 24px 56px -16px rgba(231, 84, 128, 0.32), 0 8px 20px -10px rgba(36, 36, 36, 0.12);
+  box-shadow: 0 24px 56px -16px rgba(231, 84, 128, 0.3), 0 8px 20px -10px rgba(36, 36, 36, 0.1);
   background: linear-gradient(160deg, #fde8ef 0%, #fff6f9 55%, #fbd3e1 100%);
 }
 
@@ -191,45 +171,6 @@
   object-fit: cover;
   object-position: top center;
   mix-blend-mode: multiply;
-}
-
-.portrait-tag {
-  position: absolute;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 16px;
-  border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-pink);
-  box-shadow: 0 10px 24px -10px rgba(231, 84, 128, 0.3);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--text-main);
-  white-space: nowrap;
-}
-
-.tag-top {
-  top: 24px;
-  left: -18px;
-}
-
-.tag-bottom {
-  bottom: 22px;
-  right: -14px;
-  background: linear-gradient(135deg, #fff5f8, #ffffff);
-  color: var(--accent);
-}
-
-.tag-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(231, 84, 128, 0.22);
 }
 
 .scroll-indicator {
@@ -269,20 +210,6 @@
 }
 
 @media (max-width: 480px) {
-  .tag-top {
-    left: 6px;
-    top: 14px;
-    padding: 7px 12px;
-    font-size: 0.72rem;
-  }
-
-  .tag-bottom {
-    right: 6px;
-    bottom: 14px;
-    padding: 7px 12px;
-    font-size: 0.72rem;
-  }
-
   .hero-actions {
     flex-direction: column;
     align-items: stretch;

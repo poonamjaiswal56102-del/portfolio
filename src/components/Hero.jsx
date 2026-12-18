@@ -140,9 +140,6 @@ export default function Hero() {
           transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="portrait-stage">
-            <div className="portrait-offset-frame" aria-hidden="true" />
-            <div className="portrait-dot-pattern" aria-hidden="true" />
-
             <div className="portrait-frame">
               <div className="portrait-blush-bg" aria-hidden="true" />
               <img
@@ -151,15 +148,6 @@ export default function Hero() {
                 className="portrait-image"
                 loading="eager"
               />
-            </div>
-
-            <div className="portrait-tag tag-top">
-              <span className="tag-dot" aria-hidden="true" />
-              <span>BCA Sem 6 &bull; Surat</span>
-            </div>
-
-            <div className="portrait-tag tag-bottom">
-              <span>Web &amp; Software Dev</span>
             </div>
           </div>
         </motion.div>
