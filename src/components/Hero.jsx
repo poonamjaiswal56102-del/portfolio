@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, ArrowDown, Download } from 'lucide-react';
+import { ArrowRight, Download } from 'lucide-react';
 import portraitImg from '../assets/portrait.png';
 import { portfolioData } from '../data/portfolioData';
 import SocialLinks from './SocialLinks';
@@ -102,17 +102,16 @@ export default function Hero() {
           <circle cx="340" cy="90" r="110" fill="rgba(252, 228, 236, 0.55)" />
           <circle cx="340" cy="90" r="135" stroke="rgba(231, 84, 128, 0.16)" strokeWidth="1.2" strokeDasharray="4 6" />
           <path
-            d="M-20 470 Q 200 390 420 480"
+            d="M-20 440 Q 200 365 420 450"
             stroke="rgba(231, 84, 128, 0.2)"
             strokeWidth="1.5"
           />
           <path
-            d="M-20 500 Q 200 420 420 510"
+            d="M-20 470 Q 200 395 420 480"
             stroke="rgba(231, 84, 128, 0.12)"
             strokeWidth="1.2"
             strokeDasharray="5 6"
           />
-          <circle cx="200" cy="610" r="165" fill="rgba(252, 228, 236, 0.45)" />
         </svg>
       </div>
 
@@ -200,17 +199,6 @@ export default function Hero() {
           </div>
         </motion.div>
       </div>
-
-      <motion.a
-        href="#about"
-        className="scroll-indicator"
-        aria-label="Scroll down to About section"
-        animate={prefersReducedMotion ? undefined : { y: [0, 7, 0] }}
-        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-      >
-        <span>Scroll</span>
-        <ArrowDown size={15} aria-hidden="true" />
-      </motion.a>
     </section>
   );
 }
