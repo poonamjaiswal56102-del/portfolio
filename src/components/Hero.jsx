@@ -80,16 +80,18 @@ export default function Hero() {
           preserveAspectRatio="none"
         >
           <path
-            d="M-80 620 C 320 420, 680 720, 1520 180"
-            stroke="rgba(231, 84, 128, 0.13)"
-            strokeWidth="1.5"
+            d="M-80 600 C 320 390, 720 690, 1520 150"
+            stroke="rgba(231, 84, 128, 0.24)"
+            strokeWidth="2"
           />
           <path
-            d="M-60 690 C 380 510, 760 760, 1520 270"
-            stroke="rgba(231, 84, 128, 0.08)"
-            strokeWidth="1.2"
+            d="M-60 675 C 380 480, 780 740, 1520 245"
+            stroke="rgba(231, 84, 128, 0.16)"
+            strokeWidth="1.5"
+            strokeDasharray="6 8"
           />
-          <circle cx="1180" cy="140" r="190" stroke="rgba(231, 84, 128, 0.09)" strokeWidth="1" />
+          <circle cx="1170" cy="180" r="210" stroke="rgba(231, 84, 128, 0.18)" strokeWidth="1.5" />
+          <circle cx="1170" cy="180" r="270" stroke="rgba(231, 84, 128, 0.11)" strokeWidth="1.2" strokeDasharray="5 7" />
         </svg>
       </div>
 

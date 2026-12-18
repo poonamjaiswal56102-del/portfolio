@@ -21,35 +21,35 @@
 .hero-bg-glow {
   position: absolute;
   border-radius: 50%;
-  filter: blur(70px);
+  filter: blur(50px);
 }
 
 .hero-bg-glow-right {
-  width: 520px;
-  height: 520px;
-  top: -80px;
+  width: 560px;
+  height: 560px;
+  top: -90px;
   right: -60px;
-  background: radial-gradient(circle, rgba(252, 228, 236, 0.85) 0%, rgba(252, 228, 236, 0) 70%);
+  background: radial-gradient(circle, rgba(248, 187, 208, 0.55) 0%, rgba(252, 228, 236, 0.35) 45%, rgba(252, 228, 236, 0) 72%);
 }
 
 .hero-bg-glow-left {
-  width: 380px;
-  height: 380px;
-  bottom: -100px;
-  left: -90px;
-  background: radial-gradient(circle, rgba(252, 228, 236, 0.65) 0%, rgba(252, 228, 236, 0) 70%);
+  width: 420px;
+  height: 420px;
+  bottom: -110px;
+  left: -80px;
+  background: radial-gradient(circle, rgba(252, 228, 236, 0.85) 0%, rgba(252, 228, 236, 0) 72%);
 }
 
 .hero-bg-dots {
   position: absolute;
-  top: 40px;
-  right: 4%;
-  width: 420px;
-  height: 420px;
-  background-image: radial-gradient(rgba(231, 84, 128, 0.18) 1.5px, transparent 1.5px);
-  background-size: 22px 22px;
-  mask-image: radial-gradient(circle at center, black 35%, transparent 75%);
-  -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 75%);
+  top: 28px;
+  right: 3%;
+  width: 440px;
+  height: 440px;
+  background-image: radial-gradient(rgba(231, 84, 128, 0.34) 2px, transparent 2px);
+  background-size: 20px 20px;
+  mask-image: radial-gradient(circle at center, black 42%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle at center, black 42%, transparent 78%);
 }
 
 .hero-bg-arcs {
