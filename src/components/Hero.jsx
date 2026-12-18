@@ -77,7 +77,7 @@ export default function Hero() {
           className="hero-bg-arcs"
           viewBox="0 0 1440 760"
           fill="none"
-          preserveAspectRatio="none"
+          preserveAspectRatio="xMidYMid slice"
         >
           <path
             d="M-80 600 C 320 390, 720 690, 1520 150"
