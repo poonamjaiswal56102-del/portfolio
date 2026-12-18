@@ -1,0 +1,165 @@
+import { useState, useEffect } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, ArrowDown } from 'lucide-react';
+import portraitImg from '../assets/portrait.png';
+import { portfolioData } from '../data/portfolioData';
+import SocialLinks from './SocialLinks';
+import './Hero.css';
+
+export default function Hero() {
+  const prefersReducedMotion = useReducedMotion();
+  const { eyebrow, roles, description } = portfolioData.hero;
+
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState(roles[0]);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setDisplayedText(roles[0]);
+      return undefined;
+    }
+
+    const currentRole = roles[roleIndex];
+    let timeout;
+
+    if (!isDeleting && displayedText === currentRole) {
+      timeout = setTimeout(() => setIsDeleting(true), 1800);
+    } else if (isDeleting && displayedText === '') {
+      setIsDeleting(false);
+      setRoleIndex((prev) => (prev + 1) % roles.length);
+    } else {
+      const nextLength = displayedText.length + (isDeleting ? -1 : 1);
+      timeout = setTimeout(
+        () => setDisplayedText(currentRole.slice(0, nextLength)),
+        isDeleting ? 42 : 75
+      );
+    }
+
+    return () => clearTimeout(timeout);
+  }, [displayedText, isDeleting, roleIndex, roles, prefersReducedMotion]);
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.12, delayChildren: 0.1 },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: prefersReducedMotion ? 0 : 22 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+    },
+  };
+
+  const headlineWords = [
+    { text: 'Building', pink: false },
+    { text: 'Digital', pink: true },
+    { text: 'Experiences', pink: true },
+    { text: 'With', pink: false },
+    { text: 'Creativity', pink: true },
+    { text: '&', pink: false },
+    { text: 'Code.', pink: false },
+  ];
+
+  return (
+    <section className="hero section" id="home">
+      <div className="container hero-grid">
+        <motion.div
+          className="hero-content"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          <motion.p className="hero-eyebrow" variants={itemVariants}>
+            {eyebrow}
+          </motion.p>
+
+          <motion.h1 className="hero-title" variants={itemVariants}>
+            {headlineWords.map((word, idx) => (
+              <span key={idx} className="hero-word-mask">
+                <motion.span
+                  className={`hero-word ${word.pink ? 'pink-highlight pink-shimmer' : ''}`}
+                  initial={{
+                    y: prefersReducedMotion ? 0 : '105%',
+                    opacity: prefersReducedMotion ? 1 : 0,
+                  }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: prefersReducedMotion ? 0 : 0.16 + idx * 0.07,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  {word.text}
+                </motion.span>
+                {idx < headlineWords.length - 1 ? ' ' : ''}
+              </span>
+            ))}
+          </motion.h1>
+
+          <motion.div className="hero-role-row" variants={itemVariants}>
+            <span className="hero-role-text">{displayedText}</span>
+            <span className="hero-cursor" aria-hidden="true">
+              |
+            </span>
+          </motion.div>
+
+          <motion.p className="hero-description" variants={itemVariants}>
+            {description}
+          </motion.p>
+
+          <motion.div className="hero-actions" variants={itemVariants}>
+            <a href="#projects" className="btn btn-primary">
+              <span>Explore My Work</span>
+              <ArrowRight size={17} aria-hidden="true" />
+            </a>
+            <a href="#contact" className="btn btn-outline">
+              Contact Me
+            </a>
+          </motion.div>
+
+          <motion.div className="hero-socials" variants={itemVariants}>
+            <SocialLinks className="social-circle" />
+          </motion.div>
+        </motion.div>
+
+        <motion.div
+          className="hero-visual"
+          initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="portrait-stage">
+            <div className="portrait-backdrop" aria-hidden="true" />
+            <div className="portrait-ring" aria-hidden="true" />
+
+            <div className="portrait-frame">
+              <img
+                src={portraitImg}
+                alt="Portrait of Poonam A. Jaiswal"
+                className="portrait-image"
+                loading="eager"
+              />
+            </div>
+          </div>
+        </motion.div>
+      </div>
+
+      <motion.a
+        href="#about"
+        className="scroll-indicator"
+        aria-label="Scroll down to About section"
+        animate={prefersReducedMotion ? undefined : { y: [0, 7, 0] }}
+        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+      >
+        <span>Scroll</span>
+        <ArrowDown size={15} aria-hidden="true" />
+      </motion.a>
+    </section>
+  );
+}
