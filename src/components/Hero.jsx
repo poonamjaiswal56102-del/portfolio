@@ -68,6 +68,31 @@ export default function Hero() {
 
   return (
     <section className="hero section" id="home">
+      {/* Static Editorial Background Design (Hero Only) */}
+      <div className="hero-bg-decor" aria-hidden="true">
+        <div className="hero-bg-glow hero-bg-glow-right" />
+        <div className="hero-bg-glow hero-bg-glow-left" />
+        <div className="hero-bg-dots" />
+        <svg
+          className="hero-bg-arcs"
+          viewBox="0 0 1440 760"
+          fill="none"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M-80 620 C 320 420, 680 720, 1520 180"
+            stroke="rgba(231, 84, 128, 0.13)"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M-60 690 C 380 510, 760 760, 1520 270"
+            stroke="rgba(231, 84, 128, 0.08)"
+            strokeWidth="1.2"
+          />
+          <circle cx="1180" cy="140" r="190" stroke="rgba(231, 84, 128, 0.09)" strokeWidth="1" />
+        </svg>
+      </div>
+
       <div className="container hero-grid">
         <motion.div
           className="hero-content"
